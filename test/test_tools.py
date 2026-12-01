@@ -3,7 +3,9 @@ from pathlib import Path
 import openalea.simbal.simbal_parameters as param
 
 from openalea.mtg import MTG
-from openalea.simbal.tools import (loading_parameters_from_file, leaf_insertion_angle_evolution, circle_coordinates)
+from openalea.simbal.tools import (loading_parameters_from_file, leaf_insertion_angle_evolution, circle_coordinates,
+                                   create_plants_population_scene, prepare_heterogeneous_plants_population,
+                                   temperature_modification)
 
 
 def test_load_parameters_from_file():
@@ -29,3 +31,12 @@ def test_circle_coordinates():
     assert x[0] == 1.5
     assert x[1] == 0.5
     assert x[2] == 0.5
+
+def test_create_plants_population_scene():
+    scene_information, list_of_all_shoot_MTG, list_of_all_root_MTG = prepare_heterogeneous_plants_population()
+    scene, scene_information = create_plants_population_scene(scene_information=scene_information)
+    assert scene_information["plant_type"][00]=='rapeseed'
+
+def test_temperature_modification():
+    modification = temperature_modification(20.0)
+    assert modification == 4.0
