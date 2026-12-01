@@ -3,7 +3,7 @@ from pathlib import Path
 import openalea.simbal.simbal_parameters as param
 
 from openalea.mtg import MTG
-from openalea.simbal.tools import loading_parameters_from_file, leaf_insertion_angle_evolution
+from openalea.simbal.tools import (loading_parameters_from_file, leaf_insertion_angle_evolution, circle_coordinates)
 
 
 def test_load_parameters_from_file():
@@ -23,3 +23,9 @@ def test_leaf_insertion_angle_evolution():
     leaf.type = "leaf"
     angle = leaf_insertion_angle_evolution(leaf)
     assert angle == 6.44
+
+def test_circle_coordinates():
+    x,y,z = circle_coordinates(x_center=0.5, y_center=0.5, z_center=0.5)
+    assert x[0] == 1.5
+    assert x[1] == 0.5
+    assert x[2] == 0.5
