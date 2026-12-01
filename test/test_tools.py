@@ -1,6 +1,9 @@
 from pathlib import Path
 
-from openalea.simbal.tools import loading_parameters_from_file
+import openalea.simbal.simbal_parameters as param
+
+from openalea.mtg import MTG
+from openalea.simbal.tools import loading_parameters_from_file, leaf_insertion_angle_evolution
 
 
 def test_load_parameters_from_file():
@@ -12,3 +15,11 @@ def test_load_parameters_from_file():
     parameters = loading_parameters_from_file(parameters_filepath = parameters_filepath, outputs_path=outputs_path)
 
     assert parameters['simulation_period_in_days'] == 60
+
+def test_leaf_insertion_angle_evolution():
+    g = MTG()
+    id_base = g.add_component(g.root, label='leaf', thermal_time_since_emergence = 24. * 60. * 60.)
+    leaf = g.node(id_base)
+    leaf.type = "leaf"
+    angle = leaf_insertion_angle_evolution(leaf)
+    assert angle == 6.44
